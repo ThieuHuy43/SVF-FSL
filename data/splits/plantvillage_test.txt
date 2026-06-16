@@ -1,0 +1,5 @@
+apple_black_rot
+corn_cercospora_leaf_spot
+grape_leaf_blight_2_(Isariopsis_leaf_spot)
+peach_bacterial_spot
+peper_bell_bacterial_spot

@@ -1,0 +1,49 @@
+project:
+  name: SVF-FSL
+  output_dir: outputs
+
+dataset:
+  name: PlantDoc
+  root: data/PlantDoc
+  split_dir: data/splits
+  image_size: 224
+
+fewshot:
+  n_way: 5
+  k_shot: 1
+  q_query: 15
+  train_episodes: 20
+  val_episodes: 10
+  test_episodes: 20
+
+model:
+  dino_name: dinov2_vits14
+  clip_name: ViT-B-32
+  clip_pretrained: laion2b_s34b_b79k
+  common_dim: 512
+  fusion: adaptive # options: dino_only, clip_image_only, clip_text_only, static, adaptive
+  freeze_dino: true
+  freeze_clip: true
+  use_text_prompts: true
+  prompt_ensemble: true
+
+training:
+  epochs: 2
+  optimizer: AdamW
+  lr: 0.0001
+  weight_decay: 0.0001
+  batch_episodes: 1
+  mixed_precision: false # disable mixed precision for CPU compatibility/stability
+  grad_clip: 1.0
+  seed: 42
+
+loss:
+  use_consistency: false
+  consistency_weight: 0.0
+  temperature: 0.07
+
+evaluation:
+  metrics:
+    - accuracy
+    - macro_f1
+    - confidence_interval

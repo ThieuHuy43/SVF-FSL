@@ -1,0 +1,53 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# VSCode
+.vscode/
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Project specific
+outputs/
+
+# Reject images in data, keep the rest
+data/**/*.jpg
+data/**/*.jpeg
+data/**/*.png
+data/**/*.bmp
+data/**/*.JPG
+data/**/*.JPEG
+data/**/*.PNG
+
+# Keep data splits
+!data/splits/
+
+# Model Checkpoints
+*.pth
+*.pt
+*.ckpt
+
+# Temporary files and logs
+logs/
+*.log
+tensorboard/
